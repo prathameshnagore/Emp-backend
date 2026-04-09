@@ -1,0 +1,27 @@
+package com.example.demo.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.Entity.AddMembar;
+import com.example.demo.Service.AddMembarService;
+
+@RequestMapping("/addMembar")
+@RestController
+@CrossOrigin(origins = "http://localhost:5173/")
+
+public class AddMembarController {
+    @Autowired
+    private AddMembarService addMembarService;
+
+    @PostMapping("/add")
+    public ResponseEntity<String> addMembar(@RequestBody AddMembar addMembar) {
+        addMembarService.addMembar(addMembar);
+        return ResponseEntity.ok("Membar added successfully");
+    }
+}
